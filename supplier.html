@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supplier hozzáférés</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      overflow: hidden;
+      background: linear-gradient(120deg, #6a11cb, #2575fc);
+      background-size: 400% 400%;
+      animation: bgMove 15s ease infinite;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    @keyframes bgMove {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .container {
+      background: rgba(0,0,0,0.7);
+      padding: 50px;
+      border-radius: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: #ffcc00;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% {transform: translateY(0);}
+      50% {transform: translateY(-10px);}
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    button {
+      background: #ff9900;
+      border: none;
+      padding: 15px 40px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+      background: #ff7700;
+      transform: translateY(-5px) scale(1.05);
+    }
+
+    #linkContainer {
+      display: none;
+      margin-top: 25px;
+      font-size: 20px;
+    }
+
+    a {
+      color: #00ffdd;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #00b8aa;
+      text-decoration: underline;
+    }
+
+    /* Repkedő pénz animáció */
+    .money {
+      position: absolute;
+      font-size: 20px;
+      animation: fall 5s linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0% {transform: translateY(-50px) rotate(0deg);}
+      100% {transform: translateY(110vh) rotate(360deg);}
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Hozzáférés a supplierhez</h1>
+  <p>Ár: 15.000 Ft</p>
+  <p>Számlaszám (OTP Junior): <strong>11773322-03343717</strong></p>
+  <p>Közleménybe írd az <strong>Instagram neved</strong>, hogy be tudjuk azonosítani az utalást.</p>
+
+  <button id="paidBtn">Fizetés</button>
+
+  <div id="linkContainer">
+    <p>Gratulálunk! Itt a hozzáférés: 
+      <a href="IDE_JÖN_A_LINKED" target="_blank">Supplier oldal</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  // Gomb kattintás
+  document.getElementById("paidBtn").onclick = () => {
+    alert("Az admin ellenőrzi az utalást. Ha minden rendben, feloldja a linket.");
+  }
+
+  function unlockLink() {
+    document.getElementById("linkContainer").style.display = "block";
+    alert("A link feloldva!");
+  }
+
+  // Repkedő pénz effekt
+  const moneyIcons = ["??","??","??","??"];
+  for(let i=0;i<30;i++){
+    const span = document.createElement("span");
+    span.className = "money";
+    span.style.left = Math.random()*100 + "vw";
+    span.style.animationDuration = (3+Math.random()*5)+"s";
+    span.textContent = moneyIcons[Math.floor(Math.random()*moneyIcons.length)];
+    document.body.appendChild(span);
+  }
+</script>
+
+</body>
+</html>
